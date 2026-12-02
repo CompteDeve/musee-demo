@@ -1,0 +1,5 @@
+[
+{"id":1,"titre":"Vaccins à ARN messager","annee":2020,"categorie":"Santé","description":"Une technologie utilisée pour développer des vaccins contre la COVID-19.","image":"sante"},
+{"id":2,"titre":"Télescope James Webb","annee":2021,"categorie":"Science","description":"Un télescope spatial qui permet d'observer des galaxies très lointaines.","image":"espace"},
+{"id":3,"titre":"Énergie solaire pour tous","annee":2040,"categorie":"Énergie","description":"Un futur imaginé où davantage de personnes ont accès à une énergie propre.","image":"soleil","fiction":true}
+]
