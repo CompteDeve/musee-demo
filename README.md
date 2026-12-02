@@ -11,3 +11,4 @@ GitHub : créer un dépôt vide, puis git init, git add ., git commit -m "Initia
 Vercel : importer le dépôt GitHub, choisir Vite, commande npm run build, dossier de sortie dist, puis Deploy. Aucune variable d’environnement nécessaire.
 
 Les données sont dans src/inventions.json. Les illustrations SVG sont locales. L'exemple de 2040 est fictif. Aucun backend ni base de données nécessaire.
+# musee-demo
