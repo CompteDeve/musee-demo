@@ -1,14 +1,13 @@
-# Musée du futur — démo
-Prérequis : Node.js 22 ou version compatible.
+# CHRONOS V3 — Musée immersif
+React + Vite + Tailwind. Aucun backend ni clé API. Entrée monumentale, hall architectural, cinq salles, guides vocaux et Museo contextuel. Les salles futures sont fictives. Les avatars sont symboliques et les voix sont synthétiques.
 
-1. npm install
-2. npm run dev
-3. Ouvrir l’adresse affichée dans le terminal.
-4. npm run build (génère dist/).
+npm install
+npm run dev
+npm run build
 
-GitHub : créer un dépôt vide, puis git init, git add ., git commit -m "Initial commit", git branch -M main, git remote add origin URL_DU_DEPOT, git push -u origin main.
+Vercel : preset Vite, sortie dist. Copier les fichiers dans le dépôt existant sans supprimer .git. La voix dépend du navigateur et doit être déclenchée par un clic.
 
-Vercel : importer le dépôt GitHub, choisir Vite, commande npm run build, dossier de sortie dist, puis Deploy. Aucune variable d’environnement nécessaire.
+V4 : introduction automatique (6,9 s), porte cliquable pour passer. Mascotte originale adaptée avec visuels SVG, voix Piper facultative dans ses réglages (Internet requis). Le panneau de questions reste disponible uniquement dans le musée.
 
-Les données sont dans src/inventions.json. Les illustrations SVG sont locales. L'exemple de 2040 est fictif. Aucun backend ni base de données nécessaire.
-# musee-demo
+# AÉON V6
+Entrée sur clic, animation courte et facultative, aide sur demande. npm install puis npm run dev.
