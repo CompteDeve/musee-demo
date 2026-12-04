@@ -2,7 +2,7 @@ import React from 'react';
 import Icon from './Icons.jsx';
 
 // Description de l'application, affichée dans le hall
-const FEATURE_ICONS = ['landmark', 'award', 'volume', 'door', 'shield'];
+const FEATURE_ICONS = ['landmark', 'award', 'volume', 'door', 'shield', 'bag'];
 export default function AboutAeon({ T }) {
   return (
     <section className="about-aeon" aria-labelledby="about-title">

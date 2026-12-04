@@ -12,12 +12,15 @@ On y entre par une grande porte. **Museo**, notre guide (une ampoule mascotte qu
 
 Le site contient aussi le **Défi Pingu** (défi de l'association KPS) : un jeu de plateforme dont le niveau est fait **des balises HTML de la page**, jouable **directement dans la page du musée**.
 
+Enfin, la **Boutique du musée** répond au défi **Decathlon** *« La Description Produit Caméléon »* : une fiche produit qui change d'interface, de discours et de fonctions selon l'article.
+
 | | |
 |---|---|
 | Époques | 5 salles : 2006–2016, 2017–2026, 2027–2036, 2037–2045, 2046 |
 | Collection | **221 œuvres** : 60 événements réels datés au jour près + 161 scénarios prospectifs de l'équipe |
 | Langues | Français et anglais (textes **et** voix) |
 | Visite | Visite guidée salle après salle, ou salle au choix |
+| Défis | Pingu (KPS · ESIEA) et Description Produit Caméléon (Decathlon) |
 | Technique | React 19 + Vite 6, sans serveur ni base de données |
 
 # 2. Ce que demande le sujet 2026, et notre réponse
@@ -34,7 +37,7 @@ Le sujet raconte un voyage de vingt ans dans le futur, puis un retour en 2026. I
 | « **Visites guidées** » | **Visite guidée** : Museo ouvre les salles une par une, présente chaque œuvre à voix haute et passe seul à la suivante. À la fin, il dit au revoir et ramène à l'accueil. |
 | « **Salles thématiques** » | Chaque époque est une salle avec son nom, sa couleur, ses vitrines et le costume de Museo : *Les premiers pas*, *Notre présent*, *La transition totale*, *L'ère interplanétaire*, *Le monde de 2046*. |
 | « Collections insolites, **expositions** permanentes ou éphémères » | Collection permanente (les 5 salles). Le **Défi Pingu**, avec l'histoire de l'association KPS, apparaît comme une exposition éphémère jouable. |
-| Un musée **ouvert à toutes et tous, accessible au plus grand nombre** | Bilingue, voix + texte toujours affiché, clavier, mouvements réduits, toutes tailles d'écran (voir la partie 6). |
+| Un musée **ouvert à toutes et tous, accessible au plus grand nombre** | Bilingue, voix + texte toujours affiché, clavier, mouvements réduits, toutes tailles d'écran (voir la partie 7). |
 | **Transmettre, inspirer**, donner envie de **construire l'avenir** | Le futur est présenté comme souhaitable mais imaginé (le badge et la voix le précisent). La carte « Le musée AÉON » explique la démarche. |
 | « Faites-nous **rêver** » | Accueil en 3D : saut temporel dans les étoiles, Terre holographique avec les 5 époques en orbite, chronosphère. Entrée de salle en mouvement de caméra 3D. |
 
@@ -98,7 +101,38 @@ Le sujet raconte un voyage de vingt ans dans le futur, puis un retour en 2026. I
 - `src/pingu/voice.js` gère la voix de Pingu et l'anglais.
 - `public/game/` contient une copie d'origine du jeu, jouable seule.
 
-# 4. Le parcours du visiteur
+# 4. Le défi Decathlon : « La Description Produit Caméléon »
+
+## 4.1 Ce que demande le défi
+
+> *« En respectant le thème national de la Nuit de l'Info, intégrez de la manière la plus naturelle possible une sous-page « description de produit » qui métamorphose son interface, son discours et ses fonctionnalités selon l'article présenté : une simple paire de chaussettes et un vélo Gravel Van Rysel ultra-technique ne doivent plus partager le même moule figé ! »*
+
+Le défi demande donc une **sous-page intégrée au projet principal**, pas un site à part.
+
+## 4.2 Notre réponse : la Boutique du musée
+
+Dans un vrai musée, la visite se termine par la **boutique**. AÉON a donc une **Boutique du musée**, ouverte par le bouton *Boutique du musée* (icône de sac) dans la barre du haut, à tout moment.
+
+- On y trouve trois articles :
+  - des **chaussettes RS 100** (article simple) ;
+  - un **vélo gravel** (article très technique) ;
+  - **TERRA·FLUX 46**, une chaussure de trail imaginée pour **2046**, qui relie la boutique au thème du musée.
+- La page **change selon l'article** grâce à un « ADN produit » (complexité de 1 à 5, type d'achat, taille, réparabilité, seconde vie, usages) :
+  - **interface** : thème et mise en page simples pour les chaussettes, mise en page technique et en couches pour le vélo ;
+  - **discours** : un texte court et concret pour un article simple, un texte détaillé pour un article technique, et un choix *Débutant* ou *Expert* qui change la façon d'expliquer le produit ;
+  - **fonctions** : chaque bloc ne s'affiche que s'il est utile (guide des tailles, géométrie et taille du cadre, terrains, matériaux, accessoires, choix du lot, seconde vie, avis…).
+- Le panier, la commande, les réglages d'accessibilité et la lecture à voix haute font partie de la page.
+
+## 4.3 Intégration dans AÉON
+
+- La boutique s'ouvre **au-dessus du musée**, dans la même application. Le musée se met **en pause** : la voix de Museo s'arrête et la visite reprend au même endroit quand on clique sur **Retour au musée**.
+- La boutique reste chargée après la première ouverture : le panier est conservé.
+- La sous-page a aussi sa propre adresse : `/boutique/`.
+- La carte « Le musée AÉON » présente la boutique parmi les fonctions de l'application.
+- Le code de la page Caméléon (HTML, CSS et JavaScript natif, sans dépendance) est dans `public/boutique/`, **identique au code du défi, sans aucune modification**. Le musée l'ouvre tel quel ; seule la barre « Boutique du musée AÉON » avec le bouton *Retour au musée* appartient au musée.
+- La page de la boutique est en français, même quand le musée est en anglais.
+
+# 5. Le parcours du visiteur
 
 1. **Accueil.** Une grande porte « AÉON · 2046 » et le titre *Explorez le temps*. Le visiteur a deux choix : **Visite guidée** ou **Choisir ma salle**. Museo souhaite la bienvenue ; cette voix n'existe que sur l'accueil. En dessous, la section 3D *« Quarante ans autour de la Terre »* : un clic sur une époque y emmène directement.
 2. **Entrée.** Museo vole jusqu'à la porte, l'ouvre et entre.
@@ -106,9 +140,9 @@ Le sujet raconte un voyage de vingt ans dans le futur, puis un retour en 2026. I
 4. **Salle.** Deux cadres éclairés à la fois, avec leurs étiquettes et leurs dates. Le **cartel** (panneau de texte) affiche le badge, l'icône, la date exacte, le texte complet, ainsi que les boutons **Précédente** et **Suivante**. Museo lit chaque œuvre.
 5. **Fin de salle.** En salle choisie, on retourne au hall. En visite guidée, Museo passe à la salle suivante.
 6. **Fin de visite.** Quand tout a été vu, Museo dit : *« La visite est terminée… Au revoir, et à bientôt ! »* Il sort, et l'accueil revient.
-7. **À tout moment**, le bouton **Arrêter la visite** ramène à l'accueil, et la langue peut être changée (Museo recommence alors la phrase dans la nouvelle langue).
+7. **À tout moment**, la **Boutique du musée** peut être ouverte, et le bouton **Arrêter la visite** ramène à l'accueil, et la langue peut être changée (Museo recommence alors la phrase dans la nouvelle langue).
 
-# 5. La collection
+# 6. La collection
 
 | Salle | Période | Contenu | Source |
 |---|---|---|---|
@@ -123,7 +157,7 @@ Le sujet raconte un voyage de vingt ans dans le futur, puis un retour en 2026. I
 - Toutes sont traduites en anglais : `src/collection-i18n.js` et `src/future-i18n.js`.
 - Les fiches marquées « RÉEL 2026 » dans nos volumes ont été reprises telles quelles.
 
-# 6. Accessibilité : « un musée ouvert à toutes et tous »
+# 7. Accessibilité : « un musée ouvert à toutes et tous »
 
 - **Deux langues, texte et voix** : français et anglais. La langue choisie est mémorisée, et la page indique la bonne langue (`<html lang>`) aux lecteurs d'écran.
 - **Voix dans tous les cas**, avec trois solutions dans l'ordre :
@@ -138,7 +172,7 @@ Le sujet raconte un voyage de vingt ans dans le futur, puis un retour en 2026. I
 - **Contraste** : texte clair sur fond sombre et badges colorés.
 - **Futur clairement signalé** : les scénarios sont marqués « Futur imaginé » et la voix précise « scénario prospectif imaginé par notre équipe ».
 
-# 7. Architecture technique
+# 8. Architecture technique
 
 - **Stack** : React 19, Vite 6, CSS (Tailwind 4 importé, styles principaux dans `src/design.css`). Pas de serveur ni de base de données : le site est statique.
 - **Données** : `src/inventions.json` contient les 221 fiches.
@@ -155,10 +189,11 @@ Le sujet raconte un voyage de vingt ans dans le futur, puis un retour en 2026. I
 | `src/Warp.jsx`, `src/TimeOrbit.jsx`, `src/Gyro.jsx` | Animations 3D de l'accueil |
 | `src/AboutAeon.jsx` | Carte « Le musée AÉON » |
 | `src/PinguGame.jsx` + `src/pingu/` | Défi Pingu intégré dans la page |
+| `src/MuseumShop.jsx` + `public/boutique/` | Boutique du musée (défi Decathlon) |
 | `public/personnage/`, `public/mascotte/` | Images de Museo et de ses costumes |
 | `scripts/collection.py`, `scripts/pingu_gen.py` | Génération des données et du style du jeu |
 
-# 8. Lancer le projet
+# 9. Lancer le projet
 
 ```bash
 npm install
@@ -174,16 +209,17 @@ npm run preview
 
 Le dossier `dist/` produit peut être hébergé sur n'importe quel hébergement statique.
 
-# 9. Limites connues
+# 10. Limites connues
 
 - La **voix en ligne** et les **photos Wikipédia** demandent une connexion internet. Sans internet, le texte reste affiché, et une affiche avec icône remplace la photo.
 - Certains navigateurs **bloquent le son avant le premier clic**. La phrase d'accueil est alors relancée au premier clic ou à la première touche.
 - Les salles 2027–2046 présentent des **scénarios prospectifs**, pas des prédictions.
 
-# 10. Crédits
+# 11. Crédits
 
-- **Équipe** : conception du musée, des volumes *Prospective Humaine* (2026–2036 et 2036–2046) et du jeu *Pingu · KPS — L'aventure glacée*.
+- **Équipe** : conception du musée, page produit Caméléon, des volumes *Prospective Humaine* (2026–2036 et 2036–2046) et du jeu *Pingu · KPS — L'aventure glacée*.
 - **Mascotte Pingu** : association **KPS (Kernel Panic Systems)**, ESIEA Paris.
+- **Boutique** : chaussettes RS 100 et vélo gravel GRVL AF d'après les fichiers du défi Decathlon ; TERRA·FLUX 46 est un concept imaginé par l'équipe, pas un produit Decathlon.
 - **Sources des événements réels** : documents « Les Grands Développements de l'Humanité » (2006–2016 et 2016–2026). Les photos viennent de Wikipédia et Wikimedia Commons.
 - **Sujet** : La Nuit de l'Info 2026, 20ᵉ édition.
 

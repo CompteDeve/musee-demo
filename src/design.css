@@ -863,3 +863,23 @@ html[lang|="ar"] .museum-room .poster em, html[lang|="ar"] .museum-room .plaque 
 .pingu-host .pingu-voice-btn { all: unset; position: absolute !important; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 60; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #eaf6fb;
   background: #0d3545cc; color: #fff; font-size: 18px; display: grid; place-items: center; cursor: pointer; box-sizing: border-box; }
 .pingu-host .pingu-voice-btn:focus-visible { outline: 3px solid #ffd34d; }
+
+/* ===== V35 · Boutique du musée (défi Decathlon « Description produit Caméléon ») ===== */
+.top .open-shop { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px !important; border-radius: 999px !important; font-weight: 700; white-space: nowrap; }
+.top .open-shop svg { width: 20px; height: 20px; }
+.top .open-shop:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 760px) { .top .open-shop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .top .open-shop { padding: 10px !important; } }
+.shop-overlay { position: fixed; inset: 0; z-index: 1000; display: none; flex-direction: column; background: #02060f; animation: pingu-in .35s ease-out; }
+.shop-overlay.is-open { display: flex; }
+.shop-bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: linear-gradient(90deg, #07142b, #0b2346); border-bottom: 1px solid #6ff3ff44; color: #eaf6ff; }
+.shop-logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #6ff3ff22; color: #6ff3ff; flex: none; }
+.shop-logo svg { width: 22px; height: 22px; }
+.shop-titles { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.2; }
+.shop-titles strong { font-size: 1.02rem; }
+.shop-titles small { opacity: .75; font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop-full { color: #bfefff; font-size: .85rem; text-decoration: underline; white-space: nowrap; }
+.shop-back { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 0; background: #6ff3ff; color: #02101f; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.shop-back:focus-visible, .shop-full:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.shop-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+@media (max-width: 640px) { .shop-full { display: none; } .shop-back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .shop-back { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { .shop-overlay { animation: none; } }

@@ -10,6 +10,7 @@ import Gyro from './Gyro.jsx';
 import Warp from './Warp.jsx';
 import TimeOrbit from './TimeOrbit.jsx';
 import AboutAeon from './AboutAeon.jsx';
+import MuseumShop from './MuseumShop.jsx';
 import PinguGame from './PinguGame.jsx';
 import {LANGS,UI,tr,fullDate} from './i18n.js';
 import Icon,{ItemIcon} from './Icons.jsx';
@@ -31,6 +32,7 @@ function App(){
  const [finished,setFinished]=useState(false),[tour,setTour]=useState(false),[target,setTarget]=useState(2006),[phase,setPhase]=useState('idle'),[nextTarget,setNextTarget]=useState(null),[solo,setSolo]=useState(false);
  // Publicité jouable « Défi Pingu » : elle apparaît toute seule (comme les pubs de jeux), puis on revient au musée
  const [gameOpen,setGameOpen]=useState(false),[manualGame,setManualGame]=useState(false),[gameEver,setGameEver]=useState(false); useEffect(()=>{if(gameOpen)setGameEver(true)},[gameOpen]); const closeGame=React.useCallback(()=>{setGameOpen(false);setManualGame(false)},[]);
+ const [shopOpen,setShopOpen]=useState(false),[shopEver,setShopEver]=useState(false); const busy=gameOpen||shopOpen;
  const lastAd=useRef(0); const AD_GAP=3*60*1000;   // au plus une publicité toutes les 3 minutes
  const adDue=()=>Date.now()-lastAd.current>AD_GAP;
  const openAd=()=>{lastAd.current=Date.now();window.speechSynthesis?.cancel();cancelSay.current?.();setGameOpen(true)};
@@ -44,7 +46,7 @@ function App(){
  useEffect(()=>{if(!window.speechSynthesis)return;const up=()=>setVoices(speechSynthesis.getVoices());up();speechSynthesis.addEventListener?.('voiceschanged',up);const t=setTimeout(up,1200);return()=>{clearTimeout(t);speechSynthesis.removeEventListener?.('voiceschanged',up)}},[]);
  const voice=pickVoice(voices,L); const [voiceMode,setVoiceMode]=useState('');
  useEffect(()=>{document.body.classList.toggle('museum-outside',!entered);document.body.classList.toggle('museum-hide-helper',hidden); },[entered,hidden]);
- useEffect(()=>{if(entered||stopped||returning||gameOpen)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;introTimer.current=setTimeout(()=>{setEntered(true);setOpening(false);setFinished(false);setTour(true);setTarget(resumeYear);setPhase('welcome')},reduced?0:10000);return()=>clearTimeout(introTimer.current)},[entered,introRun,stopped,returning,resumeYear,gameOpen]);
+ useEffect(()=>{if(entered||stopped||returning||busy)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;introTimer.current=setTimeout(()=>{setEntered(true);setOpening(false);setFinished(false);setTour(true);setTarget(resumeYear);setPhase('welcome')},reduced?0:10000);return()=>clearTimeout(introTimer.current)},[entered,introRun,stopped,returning,resumeYear,busy]);
  function enterNow(){clearTimeout(introTimer.current);setEntered(true);setOpening(false);setFinished(false);setTour(true);setTarget(2006);setPhase('welcome')}
  const room=(year?inventions.filter(i=>i.date>=PERIODS[year][0]&&i.date<=PERIODS[year][1]).sort((a,b)=>(a.day||String(a.date)).localeCompare(b.day||String(b.date))):[]).map(i=>{const x=tr(i,lang);return {...i,title:x.title,narration:x.text}}), item=room[selected], heading=useRef(null), speechId=useRef(0);
 
@@ -54,11 +56,11 @@ function App(){
  function startTour(){setFinished(false);setVisited([]);setTarget(2006);setTour(true);setPhase('welcome')}
  function chooseDoor(y){setTarget(y);setPhase('approach')}
  function leaveRoom(next=null){setNextTarget(next);setTarget(year);go(null);setPhase('exit-open')}
- useEffect(()=>{if(!entered||year!==null||phase==='idle'||gameOpen)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const steps={welcome:[3000,'approach'],approach:[900,'reach'],reach:[450,'open'],open:[750,'enter'],enter:[650,'arrived'],'exit-open':[750,'exit-walk'],'exit-walk':[650,'exit-close'],'exit-close':[500,'departed']};if(phase==='arrived'){go(target);setPhase('idle');return}if(phase==='departed'){if(returning){setPhase('return-home');return}if(adDue()){openAd();return}if(nextTarget){setTarget(nextTarget);setNextTarget(null);setPhase('approach')}else{setPhase('idle');setSolo(false);if(tour||visited.length>=years.length)setFinished(true);setTour(false)}return}if(phase==='return-home'){const timer=setTimeout(()=>{setEntered(false);setPhase('idle');setReturning(false);setIntroRun(n=>n+1)},reduced?0:1400);return()=>clearTimeout(timer)}const step=steps[phase];if(!step)return;const timer=setTimeout(()=>setPhase(step[1]),reduced?0:step[0]);return()=>clearTimeout(timer)},[entered,year,phase,target,nextTarget,tour,returning,gameOpen]);
+ useEffect(()=>{if(!entered||year!==null||phase==='idle'||busy)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const steps={welcome:[3000,'approach'],approach:[900,'reach'],reach:[450,'open'],open:[750,'enter'],enter:[650,'arrived'],'exit-open':[750,'exit-walk'],'exit-walk':[650,'exit-close'],'exit-close':[500,'departed']};if(phase==='arrived'){go(target);setPhase('idle');return}if(phase==='departed'){if(returning){setPhase('return-home');return}if(adDue()){openAd();return}if(nextTarget){setTarget(nextTarget);setNextTarget(null);setPhase('approach')}else{setPhase('idle');setSolo(false);if(tour||visited.length>=years.length)setFinished(true);setTour(false)}return}if(phase==='return-home'){const timer=setTimeout(()=>{setEntered(false);setPhase('idle');setReturning(false);setIntroRun(n=>n+1)},reduced?0:1400);return()=>clearTimeout(timer)}const step=steps[phase];if(!step)return;const timer=setTimeout(()=>setPhase(step[1]),reduced?0:step[0]);return()=>clearTimeout(timer)},[entered,year,phase,target,nextTarget,tour,returning,busy]);
  useEffect(()=>{if(entered&&year===null&&phase==='approach'){document.querySelector(`[data-year="${target}"]`)?.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}},[entered,year,phase,target]);
  useEffect(()=>{heading.current?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});return()=>window.speechSynthesis?.cancel()},[year]);
  const narration=item?`${selected===0?T.welcome(PERIODS[year][0],PERIODS[year][1],T.rooms[years.indexOf(year)])+' ':''}${item.title}. ${item.day?fullDate(item,lang)+'. ':''}${item.narration} ${item.fiction?T.fiction:item.planned?T.planNote:''}`:'';
- useEffect(()=>{if(!entered||!(tour||solo)||!year||!item||gameOpen)return;let cancelled=false,timer,cancel;const duration=Math.max(9000,narration.split(/\s+/).length*460);
+ useEffect(()=>{if(!entered||!(tour||solo)||!year||!item||busy)return;let cancelled=false,timer,cancel;const duration=Math.max(9000,narration.split(/\s+/).length*460);
   const advance=()=>{if(cancelled)return;cancelled=true;clearTimeout(timer);cancel?.();setSpeaking(false);if(selected+1<room.length)setSelected(n=>n+1);else leaveRoom(tour?(years[years.indexOf(year)+1]??null):null)};
   const schedule=ms=>{clearTimeout(timer);timer=setTimeout(advance,ms)};
   const begin=setTimeout(()=>{if(cancelled)return;schedule(duration+8000);if(hidden){schedule(duration);return}
@@ -66,7 +68,7 @@ function App(){
     onstart:m=>{if(cancelled)return;setSpeaking(true);setVoiceMode(m);setVoiceError('');schedule(Math.max(60000,duration*3))},
     onend:()=>{if(cancelled)return;setSpeaking(false);schedule(2500)},
     onerror:()=>{if(cancelled)return;setSpeaking(false);setVoiceError(T.voiceMissing);schedule(duration)}})},900);
-  return()=>{cancelled=true;clearTimeout(begin);clearTimeout(timer);cancel?.();setSpeaking(false)}},[entered,tour,solo,year,selected,hidden,lang,voice?.name,gameOpen]);
+  return()=>{cancelled=true;clearTimeout(begin);clearTimeout(timer);cancel?.();setSpeaking(false)}},[entered,tour,solo,year,selected,hidden,lang,voice?.name,busy]);
  function toggle(){const next=!hidden;setHidden(next);document.body.classList.toggle('museum-hide-helper',next);try{localStorage.setItem('museo-hidden',String(next))}catch{}if(next)stop()}
  function ask(e){e.preventDefault();const q=normalize(question);let a;if(/suivant|prochain|porte|annee/.test(q))a='Utilise les portes dans le hall ou les boutons de navigation de la salle.';else if(/son|voix|parle|audio/.test(q))a='Clique sur Écouter le guide. Vérifie le volume de ton appareil. Le texte reste toujours disponible.';else if(/retour|accueil|sortir/.test(q))a='Clique sur Retour au hall pour retrouver toutes les portes.';else if(/sante|invention|qui|inventeur|histoire|expliquer/.test(q)&&item)a=item.description;else if(/bonjour|salut/.test(q))a='Bonjour ! Je suis Museo, ton guide du temps.';else a='Je ne connais pas encore cette question. Essaie une question sur la visite, la voix ou l’invention de cette salle.';setReply(a);setQuestion('')}
  function resetVisit(){
@@ -93,25 +95,25 @@ function App(){
  const doorTimer=useRef(null);
 useEffect(()=>{if(pendingDoor.current&&canPick&&phase==='idle'&&!doorTimer.current){const y=pendingDoor.current;doorTimer.current=setTimeout(()=>{doorTimer.current=null;pendingDoor.current=null;stop();setSolo(true);setFinished(false);chooseDoor(y)},650)}},[canPick,phase]);
  // Museo parle aussi à l'entrée et dans le hall, toujours dans la langue choisie
- useEffect(()=>{if(entered||!stopped||gameOpen||lastAd.current)return;const t=setTimeout(()=>{if(!lastAd.current)openAd()},25000);return()=>clearTimeout(t)},[entered,stopped,gameOpen]);
+ useEffect(()=>{if(entered||!stopped||busy||lastAd.current)return;const t=setTimeout(()=>{if(!lastAd.current)openAd()},25000);return()=>clearTimeout(t)},[entered,stopped,busy]);
 const greeted=useRef(new Set());const gestured=useRef(false);const [gesture,setGesture]=useState(0);
  // La voix d'accueil n'existe que sur la page d'accueil : elle se coupe dès qu'on lance la visite ou qu'on va ailleurs
  const onHome=!entered&&!returning&&stopped&&!finished;
  useEffect(()=>{let text=null,key='',cancelHome=null;
   if(onHome){text=T.voiceEntrance;key='entrance-'+lang}
-  if(!text||hidden||gameOpen||greeted.current.has(key))return;
+  if(!text||hidden||busy||greeted.current.has(key))return;
   const t=setTimeout(()=>{greeted.current.add(key);cancelHome=sayText(text,{voice,ttsLang:L.tts,onstart:()=>setSpeaking(true),onend:()=>setSpeaking(false),onerror:()=>{setSpeaking(false);
    // le navigateur bloque souvent le son avant le premier clic : on réessaie au premier geste
    if(!gestured.current){greeted.current.delete(key);const go=()=>{gestured.current=true;removeEventListener('pointerdown',go);removeEventListener('keydown',go);setGesture(n=>n+1)};addEventListener('pointerdown',go);addEventListener('keydown',go)}}})},450);
-  return()=>{clearTimeout(t);cancelHome?.();setSpeaking(false)}},[onHome,lang,voice?.name,hidden,gesture,gameOpen]);
+  return()=>{clearTimeout(t);cancelHome?.();setSpeaking(false)}},[onHome,lang,voice?.name,hidden,gesture,busy]);
  function launchVisit(){if(!stopped||returning)return;setStopped(false);setFinished(false);setIntroRun(n=>n+1)}
- useEffect(()=>{if(!finished||gameOpen)return;let done=false,cancelBye=null;
+ useEffect(()=>{if(!finished||busy)return;let done=false,cancelBye=null;
   const home=()=>{if(done)return;done=true;cancelBye?.();setSpeaking(false);setResumeYear(2006);setVisited([]);setStopped(true);setFinished(false);setReturning(true);setPhase('return-home')};
   const started=Date.now();
   // « La visite est terminée… au revoir ! » puis Museo sort et l'accueil revient
   const t0=setTimeout(()=>{cancelBye=sayText(T.voiceBye,{voice,ttsLang:L.tts,onstart:()=>setSpeaking(true),onend:()=>setTimeout(home,Math.max(800,3500-(Date.now()-started))),onerror:()=>setTimeout(home,Math.max(0,6000-(Date.now()-started)))})},600);
   const safety=setTimeout(home,25000);
-  return()=>{done=true;clearTimeout(t0);clearTimeout(safety);cancelBye?.();setSpeaking(false)}},[finished,gameOpen]);
+  return()=>{done=true;clearTimeout(t0);clearTimeout(safety);cancelBye?.();setSpeaking(false)}},[finished,busy]);
  const [freshHall,setFreshHall]=useState(false), seenHall=useRef(false);
  useEffect(()=>{if(!entered){seenHall.current=false;return}if(year===null&&['idle','welcome'].includes(phase)&&!seenHall.current){seenHall.current=true;setFreshHall(true);const t=setTimeout(()=>setFreshHall(false),1700);return()=>clearTimeout(t)}},[entered,year,phase]);
  const era=year?years.indexOf(year):0;
@@ -121,6 +123,7 @@ const greeted=useRef(new Set());const gestured=useRef(false);const [gesture,setG
   {entered&&<span className="progress">{T.visited(visited.length)}</span>}
   <div className="top-right">
    <button className="play-pingu" onClick={()=>{lastAd.current=Date.now();stop();setManualGame(true);setGameOpen(true)}}><img className="pingu-logo" src="/game/pingu.png" alt=""/><span>{T.playPingu}</span></button>
+   <button className="open-shop" onClick={()=>{stop();setShopEver(true);setShopOpen(true)}}><Icon name="bag"/><span>{T.shop}</span></button>
    <div className="lang-switch" role="group" aria-label={T.language}>{LANGS.map(l=><button key={l.code} lang={l.code} className={l.code===lang?'on':''} aria-pressed={l.code===lang} title={l.label} onClick={()=>{stop();setLang(l.code)}}>{l.short}<span>{l.label}</span></button>)}</div>
    <div className="visit-actions"><button className="stop-visit" onClick={resetVisit} disabled={stopped||returning}>{T.stop}</button></div>
   </div>
@@ -173,6 +176,7 @@ const greeted=useRef(new Set());const gestured=useRef(false);const [gesture,setG
    <AboutAeon T={T}/>
    </>}
  </main><footer>{T.footer}</footer>
+ {shopEver&&<MuseumShop open={shopOpen} T={T} lang={lang} onClose={()=>setShopOpen(false)}/>}
  {gameEver&&<PinguGame open={gameOpen} T={T} lang={lang} voice={voice} manual={manualGame} onClose={closeGame}/>}</div>
 }
 createRoot(document.getElementById('root')).render(<App/>);

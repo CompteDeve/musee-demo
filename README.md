@@ -52,6 +52,15 @@ On entre par une grande porte. **Museo**, notre guide (une ampoule mascotte qui 
 - **Pingu parle** (français ou anglais) : il lit les cartes *« Le saviez-vous ? »* sur l'histoire de KPS et commente la partie.
 - Partie gagnée ou perdue : écran de fin, puis **retour automatique au musée**.
 
+### Boutique du musée (défi Decathlon · « Description Produit Caméléon »)
+- Comme dans un vrai musée, la visite peut finir à la **boutique** : bouton **« Boutique du musée »** dans la barre du haut.
+- C'est une **sous-page produit qui change selon l'article** :
+  - son **interface** (simple ou technique) ;
+  - son **discours** (court ou détaillé, niveau *Débutant* ou *Expert*) ;
+  - ses **fonctions** (guide des tailles, géométrie du vélo, terrains, matériaux, seconde vie…).
+- Trois articles : des **chaussettes RS 100**, un **vélo gravel**, et **TERRA·FLUX 46**, une chaussure imaginée pour **2046**.
+- Le musée se met en pause pendant les achats et reprend au même endroit avec **« Retour au musée »**. La boutique a aussi sa propre adresse : `/boutique/`. Son code est celui du défi, sans aucune modification.
+
 ### Accessibilité
 - Texte toujours affiché à côté de la voix.
 - Navigation au clavier.
@@ -88,6 +97,7 @@ React 19 · Vite 6 · CSS (Tailwind 4 + `src/design.css`). Site statique, sans s
 | `src/MuseumDecor.jsx`, `src/Icons.jsx` | Décor du musée et icônes |
 | `src/AboutAeon.jsx` | Carte « Le musée AÉON » |
 | `src/PinguGame.jsx`, `src/pingu/` | Défi Pingu intégré dans la page (`game.js` = code du jeu, sans modification) |
+| `src/MuseumShop.jsx`, `public/boutique/` | Boutique du musée (défi Decathlon, page Caméléon en JavaScript natif) |
 | `scripts/` | Génération des données et du style du jeu |
 
 Documentation complète : [`DOCUMENTATION.md`](DOCUMENTATION.md) (également en [`DOCUMENTATION.pdf`](DOCUMENTATION.pdf)).
@@ -96,6 +106,7 @@ Documentation complète : [`DOCUMENTATION.md`](DOCUMENTATION.md) (également en 
 
 - **Équipe** : conception du musée, volumes *Prospective Humaine* et jeu *Pingu*.
 - **Mascotte Pingu** : association KPS (Kernel Panic Systems), ESIEA Paris.
+- **Boutique** : articles d'après les fichiers du défi Decathlon ; TERRA·FLUX 46 est un concept de l'équipe, pas un produit Decathlon.
 - **Événements réels** : documents *« Les Grands Développements de l'Humanité »* (2006–2016 et 2016–2026). Photos : Wikipédia / Wikimedia Commons.
 
 © 2026 AÉON · Tous droits réservés.
