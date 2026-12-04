@@ -550,3 +550,316 @@ html[dir="rtl"] .cartel-date { direction: rtl; text-align: right; }
 @media (max-width: 900px) { .sculpture { display: none; } }
 html[lang|="ar"] .museum-room .poster em, html[lang|="ar"] .museum-room .plaque span, html[lang|="ar"] .cartel-date
   { letter-spacing: 0 !important; font-family: 'Cairo', sans-serif !important; }
+
+/* =====================================================================
+   V25 — SALLE À PROPORTIONS FIXES : chaque élément a sa zone, rien ne se chevauche
+   La salle garde toujours le format 16/9 ; toutes les tailles sont en « cqw »
+   (pourcentage de la largeur de la salle), donc la mise en page est identique
+   sur un portable, un grand écran ou une tablette.
+   Zones (en % de la hauteur) : plafond 0–5 · titre 5–20 · tableaux 24–65 ·
+   étiquettes 66–72 · sol 68–100 · vitrines/socles aux coins · guide en bas.
+   ===================================================================== */
+.immersive-gallery.museum-room {
+  container-type: inline-size;
+  height: auto !important; min-height: 0 !important;
+  aspect-ratio: 16 / 9;
+  width: min(100%, calc((100svh - 110px) * 16 / 9)); min-width: min(100%, 720px);
+  margin-inline: auto;
+}
+.museum-room .gallery-year { top: 5.5% !important; font-size: 4.4cqw !important; line-height: 1; }
+.museum-room .gallery-room { font-size: max(9px, 1cqw) !important; margin-top: .9cqw !important; letter-spacing: .3em; }
+.museum-room .track-rail { top: 2.2%; left: 30%; right: 30%; }
+.museum-room .spot { top: 2.2%; width: 1.7cqw; height: 2cqw; }
+.museum-room .spot i { width: 30cqw; height: 36cqw; }
+.museum-room .voice-chip { top: 3.5% !important; left: 2% !important; max-width: 25% !important; font-size: max(10px, .82cqw) !important; padding: .4cqw .9cqw !important; }
+.museum-room .voice-chip small { display: none; }
+@container (min-width: 1100px) { .museum-room .voice-chip small { display: inline; } }
+
+/* tableaux : zone 24 % → 65 % ; les cadres ne dépassent jamais cette zone */
+.immersive-gallery.museum-room .gallery-wall { inset: 24% 14% 35% !important; gap: 6cqw !important; align-items: start !important; }
+.museum-room .gallery-frame { width: min(100%, 30cqw); justify-self: center; padding: .8cqw !important; }
+.museum-room .gallery-frame > img, .museum-room .gallery-frame > .poster, .museum-room .gallery-frame > .photo-unavailable { border-width: .6cqw !important; }
+.museum-room .poster { gap: .5cqw; padding: 1cqw; }
+.museum-room .poster-icon { width: 6.5cqw; border-radius: 1.5cqw; }
+.museum-room .poster b { font-size: max(10px, 1.25cqw) !important; }
+.museum-room .poster em { font-size: max(9px, .8cqw) !important; }
+.museum-room .poster small { font-size: max(8px, .7cqw) !important; }
+/* étiquette blanche SOUS le cadre (zone 66–72 %), jamais sur un autre objet */
+.museum-room .plaque { top: calc(100% + .9cqw) !important; bottom: auto !important; inset-inline-start: 0 !important; left: 0; right: auto;
+  max-width: 100% !important; width: max-content; padding: .45cqw .8cqw !important; transform: none !important; }
+.museum-room .plaque b { font-size: max(10px, 1cqw) !important; line-height: 1.25; display: block; }
+.museum-room .plaque span { font-size: max(9px, .75cqw) !important; }
+
+/* coins : socle 1–5 %, vitrine 5,5–11,7 % ; les tableaux commencent à 14 % */
+.museum-room .sculpture { left: auto; right: auto; bottom: 3.5%; width: 4cqw; }
+.museum-room .sculpture-l { left: 1%; } .museum-room .sculpture-r { right: 1%; }
+.museum-room .vitrine { bottom: 3.5%; width: 6.2cqw; }
+.museum-room .vitrine-l { left: 5.5%; } .museum-room .vitrine-r { right: 5.5%; }
+.museum-room .vitrine-base { min-height: 3.4cqw; padding: .5cqw .3cqw; }
+.museum-room .vitrine-base span { font-size: max(8px, .68cqw) !important; }
+.museum-room .vitrine-object .icon { width: 3cqw; }
+/* guide : 13 % de large, en bas (73–98 %), sous l'étiquette ; banc au centre ; cordons derrière */
+.museum-room .gallery-guide { width: 13cqw !important; bottom: 1.5% !important; }
+.museum-room .bench { width: 16cqw; bottom: 3%; }
+.museum-room .stanchions { left: 17%; right: 17%; width: 66%; bottom: 17%; height: 7%; z-index: 2; }
+.museum-room .wainscot { top: 57%; }
+
+/* tablette en portrait et téléphone : salle verticale, un seul tableau à la fois */
+@media (max-width: 760px) {
+  .immersive-gallery.museum-room { aspect-ratio: 3 / 4; width: 100%; min-width: 0; }
+  .museum-room .gallery-year { top: 9% !important; font-size: 8.5cqw !important; }
+  .museum-room .gallery-room { font-size: max(9px, 2.3cqw) !important; margin-top: 1.6cqw !important; }
+  .museum-room .voice-chip { top: 2.5% !important; left: 50% !important; transform: translateX(-50%); max-width: 92% !important; font-size: max(10px, 2.6cqw) !important; padding: 1cqw 2.4cqw !important; white-space: nowrap; }
+  .immersive-gallery.museum-room .gallery-wall { inset: 25% 8% 33% !important; grid-template-columns: 1fr !important; }
+  .museum-room .gallery-frame:not(.lit) { display: none !important; }
+  .museum-room .gallery-frame { width: min(100%, 76cqw); }
+  .museum-room .poster-icon { width: 13cqw; border-radius: 3cqw; }
+  .museum-room .poster b { font-size: max(11px, 3.4cqw) !important; }
+  .museum-room .poster em, .museum-room .poster small { font-size: max(9px, 2.3cqw) !important; }
+  .museum-room .plaque { display: block !important; padding: 1.2cqw 2cqw !important; max-width: 100% !important; }
+  .museum-room .plaque b { font-size: max(11px, 3cqw) !important; }
+  .museum-room .plaque span { display: block !important; font-size: max(9px, 2.4cqw) !important; }
+  .museum-room .gallery-guide { width: 24cqw !important; left: 50% !important; bottom: 1% !important; }
+  .museum-room .vitrine, .museum-room .sculpture, .museum-room .bench, .museum-room .stanchions { display: none !important; }
+  .museum-room .spot-l { left: 30%; } .museum-room .spot-r { left: 70%; }
+  .museum-room .spot i { width: 50cqw; height: 70cqw; }
+  .museum-room .track-rail { left: 20%; right: 20%; }
+  .museum-room .wainscot { top: 64%; height: 6%; }
+  .museum-room .baseboard { top: 70%; }
+  .museum-room .gallery-floor { inset: 72% -40% -50% !important; }
+  .museum-room .floor-reflection { top: 72%; }
+  /* hall : le personnage qui regarde par la porte ne cache plus le titre */
+  .hall .intro { padding-top: 64px !important; }
+  .hall-peek { top: 10px !important; width: 60px !important; height: 60px !important; }
+  /* panneau de texte : boutons pleine largeur */
+  .solo-panel .cartel { padding: 18px 16px; }
+  .solo-panel .cartel h2 { font-size: 1.25rem; }
+  .solo-panel .cartel-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .solo-panel .cartel-actions button { min-width: 0; justify-content: center; }
+  .cartel-icon { width: 42px; height: 42px; }
+}
+
+/* ---- garder vitrines, socles et étiquettes visibles dès que la salle est assez large ---- */
+@media (min-width: 761px) {
+  .museum-room .vitrine { display: grid !important; }
+  .museum-room .sculpture { display: block !important; }
+  .museum-room .plaque { display: block !important; }
+}
+
+/* =====================================================================
+   V25 — ANIMATIONS 3D
+   ===================================================================== */
+/* Chronosphère 3D de l'entrée */
+.gyro { width: clamp(58px, 6vw, 84px); aspect-ratio: 1; perspective: 520px; margin-bottom: 14px; }
+.gyro-stage { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: gyro-spin 14s linear infinite; }
+.gyro-ring { position: absolute; inset: 0; border-radius: 50%; transform-style: preserve-3d; border: 2px solid transparent;
+  background: linear-gradient(#0000, #0000) padding-box, conic-gradient(from 0deg, #6ff3ff, #a98bff, #e8c47a, #6ff3ff) border-box;
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, #0000 calc(100% - 2.5px), #000 calc(100% - 2px)); }
+.gyro-ring.r1 { animation: ring-a 6s linear infinite; }
+.gyro-ring.r2 { inset: 9%; animation: ring-b 8s linear infinite; }
+.gyro-ring.r3 { inset: 18%; animation: ring-c 5s linear infinite; }
+.gyro-core { position: absolute; inset: 38%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #6ff3ff 40%, #3b2fa8 100%);
+  box-shadow: 0 0 18px #6ff3ffaa, 0 0 40px #a98bff66; animation: core-pulse 3s ease-in-out infinite; }
+@keyframes gyro-spin { to { transform: rotateY(360deg) rotateX(12deg); } }
+@keyframes ring-a { from { transform: rotateX(70deg) rotateZ(0); } to { transform: rotateX(70deg) rotateZ(360deg); } }
+@keyframes ring-b { from { transform: rotateY(65deg) rotateZ(0); } to { transform: rotateY(65deg) rotateZ(-360deg); } }
+@keyframes ring-c { from { transform: rotateX(-40deg) rotateY(40deg) rotateZ(0); } to { transform: rotateX(-40deg) rotateY(40deg) rotateZ(360deg); } }
+@keyframes core-pulse { 50% { transform: scale(1.15); box-shadow: 0 0 26px #6ff3ffcc, 0 0 60px #a98bff88; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrée : la grande porte pivote en 3D vers la souris (seulement avant le départ du personnage) */
+  .entrance:not(.auto-entry) .monument { transform: rotateY(calc(var(--tx, 0) * 9deg)) rotateX(calc(var(--ty, 0) * -6deg)); transition: transform .35s ease-out; transform-style: preserve-3d; }
+
+  /* Hall : chaque porte se tourne vers la souris (pas pendant que le personnage marche) */
+  .hall .portal .portal-frame { transition: none; }
+  .hall .portal.pickable .portal-frame { transform: perspective(900px) rotateY(calc(var(--tx, 0) * 12deg)) rotateX(calc(var(--ty, 0) * -7deg)); transition: transform .3s ease-out, box-shadow .3s; }
+  /* Hall : les portes arrivent en 3D, l'une après l'autre */
+  .hall.fresh .portal { animation: door-in .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .hall.fresh .portal:nth-child(2) { animation-delay: .09s; } .hall.fresh .portal:nth-child(3) { animation-delay: .18s; }
+  .hall.fresh .portal:nth-child(4) { animation-delay: .27s; } .hall.fresh .portal:nth-child(5) { animation-delay: .36s; }
+  @keyframes door-in { from { opacity: 0; transform: perspective(900px) translateY(40px) rotateX(-55deg); } }
+
+  /* Salle : on « entre » dans la salle en 3D */
+  .immersive-gallery.museum-room { animation: room-in 1s cubic-bezier(.2, .8, .2, 1) backwards; }
+  @keyframes room-in { from { opacity: 0; transform: perspective(1400px) translateZ(-260px) rotateX(10deg); } }
+  /* Salle : léger relief 3D qui suit la souris */
+  .museum-room .gallery-wall { transform: perspective(1600px) rotateY(calc(var(--tx, 0) * 2.5deg)) rotateX(calc(var(--ty, 0) * -1.5deg)); transition: transform .4s ease-out; }
+  .museum-room .museum-decor { transform: translate3d(calc(var(--tx, 0) * -5px), calc(var(--ty, 0) * -3px), 0); transition: transform .4s ease-out; }
+  /* Salle : les tableaux pivotent en 3D quand on passe aux œuvres suivantes */
+  .museum-room .gallery-frame { animation: frame-in .85s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .museum-room .gallery-frame:nth-child(2) { animation-delay: .12s; }
+  @keyframes frame-in { from { opacity: 0; transform: perspective(1000px) rotateY(-70deg) translateZ(-80px); } }
+  /* Panneau de texte : bascule en 3D à chaque nouvel événement */
+  .solo-panel .cartel { animation: cartel-in .6s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 50% 0; }
+  @keyframes cartel-in { from { opacity: 0; transform: perspective(1200px) rotateX(-16deg) translateY(14px); } }
+}
+@media (prefers-reduced-motion: reduce) { .gyro-stage, .gyro-ring, .gyro-core { animation: none !important; } }
+@media (max-width: 760px) { .gyro { width: 54px; margin-bottom: 10px; } }
+
+/* ---- hall : portes en grille centrée, sans chevauchement ---- */
+@media (min-width: 761px) and (max-width: 1050px) {
+  .hall .doors { display: grid !important; grid-template-columns: repeat(6, 1fr) !important; gap: 28px 18px !important; }
+  .hall .doors .portal { grid-column: span 2; width: auto !important; max-width: 220px; justify-self: center; }
+  .hall .doors .portal:nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (max-width: 760px) {
+  .hall .doors .portal:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: min(50%, 190px) !important; }
+}
+@media (max-width: 1050px) { .entry-choices { grid-template-columns: 1fr; max-width: 420px; } }
+
+/* =====================================================================
+   V26 — ACCUEIL 3D : saut temporel, carrousel des époques autour de la Terre
+   ===================================================================== */
+/* fond d'étoiles 3D (derrière tout le contenu de l'accueil) */
+.entrance { isolation: isolate; }
+.warp { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; border-radius: inherit; opacity: .9; }
+
+/* --- section « Voyage 2006 → 2046 » --- */
+.time-orbit { position: relative; margin: 34px 0 10px; padding: clamp(28px, 4vw, 54px) clamp(18px, 4vw, 54px) 20px; border-radius: 28px; overflow: hidden;
+  border: 1px solid #ffffff1a; background: radial-gradient(70% 60% at 50% 55%, #1d2a6b88, transparent 70%), linear-gradient(180deg, #0c1233, #070a1f);
+  box-shadow: 0 40px 90px -50px #000; }
+.time-orbit::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: radial-gradient(1px 1px at 12% 20%, #fff, transparent), radial-gradient(1px 1px at 70% 15%, #fff, transparent), radial-gradient(1.5px 1.5px at 85% 60%, #6ff3ff, transparent),
+              radial-gradient(1px 1px at 30% 80%, #fff, transparent), radial-gradient(1.5px 1.5px at 50% 40%, #a98bff, transparent), radial-gradient(1px 1px at 92% 88%, #fff, transparent); }
+.orbit-copy { position: relative; text-align: center; max-width: 640px; margin: 0 auto; }
+.orbit-copy h2 { margin: 8px 0 10px; font: 800 clamp(1.6rem, 3.4vw, 2.6rem)/1.1 var(--display); background: linear-gradient(100deg, #fff, #c9b8ff 60%, #6ff3ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.orbit-copy p:not(.eyebrow) { color: #b9c4e4; margin: 0; line-height: 1.6; }
+/* scène 3D : hauteur réservée, la scène est mise à l'échelle selon la largeur de l'écran */
+.orbit-stage { position: relative; height: 520px; display: grid; place-items: center; }
+.orbit-scale { position: relative; width: 0; height: 0; perspective: 1400px; perspective-origin: 50% 40%; }
+.holo-globe { position: absolute; left: -75px; top: -205px; width: 150px; height: 150px; transform-style: preserve-3d; }
+.globe-spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: globe-turn 18s linear infinite; }
+.meridian { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #6ff3ff66; transform: rotateY(var(--a)); box-shadow: 0 0 10px #6ff3ff22; }
+.parallel { position: absolute; left: 50%; top: 50%; width: calc(150px * (1 - var(--k) * var(--k) * 1.2)); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid #a98bff66;
+  transform: translate(-50%, -50%) translateY(calc(var(--k) * 70px)) rotateX(90deg); }
+.globe-core { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9ff8ff, #2a7bd8 45%, #12185a 85%);
+  box-shadow: 0 0 40px #6ff3ff88, 0 0 90px #6a5cff55, inset -10px -14px 24px #0008; animation: core-pulse 4s ease-in-out infinite; }
+.globe-ring { position: absolute; inset: -22%; border-radius: 50%; border: 2px solid #e8c47a88; transform: rotateX(76deg); box-shadow: 0 0 18px #e8c47a44; animation: ring-glow 3s ease-in-out infinite; }
+@keyframes globe-turn { to { transform: rotateY(360deg); } }
+@keyframes ring-glow { 50% { border-color: #ffe2a0; box-shadow: 0 0 30px #e8c47a99; } }
+/* anneau des époques, vu légèrement d'en haut */
+.orbit-tilt { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(-14deg); }
+.orbit-ring { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: orbit-spin 32s linear infinite; }
+.orbit-ring.paused { animation-play-state: paused; }
+@keyframes orbit-spin { to { transform: rotateY(-360deg); } }
+.orbit-card { --glow: #d7a86c; position: absolute; left: -90px; top: -100px; width: 180px; height: 200px; padding: 16px 14px !important;
+  display: grid; align-content: start; gap: 6px; text-align: start; color: #fff; cursor: pointer;
+  transform: rotateY(calc(var(--i) * 72deg)) translateZ(360px); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 20px !important; border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent) !important;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--glow) 22%, #10183f), #0a0f2bee) !important;
+  box-shadow: 0 0 30px -8px var(--glow), inset 0 1px 0 #ffffff22; transition: box-shadow .3s, border-color .3s; }
+.orbit-card.p1 { --glow: #75c8a0; } .orbit-card.p2 { --glow: #69cde8; } .orbit-card.p3 { --glow: #bba1ff; } .orbit-card.p4 { --glow: #f3b6d5; }
+.orbit-card:hover, .orbit-card:focus-visible { box-shadow: 0 0 50px -4px var(--glow), inset 0 1px 0 #ffffff33; border-color: var(--glow) !important; }
+.orbit-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--glow); background: color-mix(in srgb, var(--glow) 16%, transparent); }
+.orbit-card b { font: 700 15px 'JetBrains Mono', monospace; color: var(--glow); }
+.orbit-card strong { font: 700 16px/1.2 var(--display); }
+.orbit-card small { font-size: 12px; line-height: 1.4; color: #b9c4e4; }
+.orbit-card em { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-weight: 700; font-size: 13px; color: var(--glow); }
+/* la scène rétrécit sur les petits écrans (même dessin, plus petit : rien ne déborde sur le texte) */
+@media (max-width: 1100px) { .orbit-scale { transform: scale(.82); } .orbit-stage { height: 440px; } }
+@media (max-width: 860px) { .orbit-scale { transform: scale(.66); } .orbit-stage { height: 370px; } }
+@media (max-width: 600px) { .orbit-scale { transform: scale(.48); } .orbit-stage { height: 290px; } }
+@media (max-width: 400px) { .orbit-scale { transform: scale(.42); } .orbit-stage { height: 260px; } }
+@media (prefers-reduced-motion: reduce) { .orbit-ring, .globe-spin, .globe-core, .globe-ring { animation: none !important; } }
+
+/* --- description de l'application (hall) --- */
+.about-aeon { position: relative; z-index: 2; margin: 26px clamp(14px, 4vw, 48px) 30px; padding: clamp(20px, 3vw, 32px); border-radius: 24px;
+  border: 1px solid #ffffff1f; background: linear-gradient(160deg, #141c45e6, #0a0f2ae6); backdrop-filter: blur(12px); box-shadow: 0 30px 70px -40px #000; }
+.about-head { display: flex; align-items: center; gap: 14px; }
+.about-badge { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 14px; color: var(--gold); background: #e8c47a18; border: 1px solid #e8c47a55; }
+.about-head h2 { margin: 2px 0 0; font: 800 clamp(1.3rem, 2.4vw, 1.8rem)/1.15 var(--display); }
+.about-head .eyebrow { margin: 0; }
+.about-text { color: #d3dbf3; line-height: 1.75; margin: 16px 0 18px; font-size: clamp(.98rem, 1.2vw, 1.08rem); }
+.about-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.about-features li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: #ffffff08; border: 1px solid #ffffff12; }
+.about-features li .icon { color: #6ff3ff; margin-top: 2px; }
+.about-features b { display: block; font-size: 14px; }
+.about-features span { font-size: 12.5px; color: #a9b5d8; line-height: 1.45; }
+
+/* V26 — carrousel en JavaScript : les cartes restent face à l'écran */
+.orbit-scale { perspective: none; }
+.orbit-card { left: 0 !important; top: 0 !important; transform: translate(-50%, -50%); backface-visibility: visible; -webkit-backface-visibility: visible; will-change: transform, opacity; transition: box-shadow .3s, border-color .3s; }
+.holo-globe { left: -80px; top: -95px; width: 160px; height: 160px; perspective: 900px; z-index: 50; }
+.parallel { display: none; }
+/* trajectoire de l'orbite : une ellipse lumineuse sous les cartes */
+.orbit-path { position: absolute; left: 0; top: 0; width: 700px; height: 120px; transform: translate(-50%, -50%) translateY(8px); border-radius: 50%;
+  border: 1.5px dashed #6ff3ff40; box-shadow: 0 0 40px #6a5cff22, inset 0 0 40px #6a5cff22; }
+.orbit-stage { height: 560px; }
+.orbit-scale { top: -40px; }
+@media (max-width: 1100px) { .orbit-stage { height: 470px; } }
+@media (max-width: 860px)  { .orbit-stage { height: 390px; } }
+@media (max-width: 600px)  { .orbit-stage { height: 300px; } }
+@media (max-width: 400px)  { .orbit-stage { height: 270px; } }
+/* horizon de l'accueil : seulement sous la porte, il ne traverse plus le texte */
+.entrance::after { left: 50%; }
+@media (max-width: 1050px) { .entrance::after { display: none; } }
+.orbit-path { width: 900px; height: 130px; }
+.orbit-stage { height: 500px; overflow: hidden; }
+.orbit-scale { top: -30px; }
+@media (max-width: 1100px) { .orbit-stage { height: 460px; } }
+@media (max-width: 860px)  { .orbit-stage { height: 400px; } .orbit-scale { top: -24px; } }
+@media (max-width: 600px)  { .orbit-stage { height: 330px; } .orbit-scale { top: -18px; } .time-orbit { padding-left: 10px; padding-right: 10px; } }
+/* la sphère ne coupe plus le noyau lumineux */
+.holo-globe { transform-style: flat; perspective: none; }
+.globe-spin { perspective: 900px; }
+
+/* V27 — programmes officiellement prévus (Artemis, ELT, LISA, ITER…) */
+.badge-kind.is-planned { color: #a98bff; border-color: #a98bff66; background: #a98bff14; }
+
+/* =====================================================================
+   V28 — « Jouer avec notre Pingu » : bouton dans l'en-tête + jeu plein écran
+   ===================================================================== */
+.top .play-pingu { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px !important; border-radius: 999px !important; font-weight: 700; white-space: nowrap;
+  color: #04212b !important; border: 0 !important; background: linear-gradient(100deg, #6ff3ff, #a7f3d0) !important; box-shadow: 0 6px 22px -8px #6ff3ffaa; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.top .play-pingu:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -8px #6ff3ffcc; }
+.top .play-pingu:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 560px) { .top .play-pingu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .top .play-pingu { padding: 11px !important; } }
+.pingu-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: #02060f; animation: pingu-in .35s ease-out; }
+@keyframes pingu-in { from { opacity: 0; transform: scale(.98); } }
+.pingu-bar { display: flex; align-items: center; gap: 14px; padding: 10px clamp(10px, 2vw, 22px); background: #070b1f; border-bottom: 1px solid #ffffff1f; color: #eaf0ff; }
+.pingu-title { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-family: var(--display); }
+.pingu-title .icon { color: #6ff3ff; }
+.pingu-help { flex: 1; font-size: 13px; color: #9fb0d8; }
+.pingu-close { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: auto; padding: 9px 16px !important; border-radius: 999px !important; font-weight: 700;
+  border: 1px solid #ffffff33 !important; background: #ffffff12 !important; color: #fff !important; cursor: pointer; white-space: nowrap; }
+.pingu-close:hover { background: #ffffff22 !important; }
+.pingu-frame { flex: 1; width: 100%; border: 0; display: block; background: #000; }
+@media (max-width: 700px) { .pingu-help { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pingu-overlay { animation: none; } }
+
+/* =====================================================================
+   V29 — « Défi Pingu » en publicité jouable
+   ===================================================================== */
+.ad-badge { padding: 3px 9px; border-radius: 6px; font: 800 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #1b1405; background: #ffd34d; }
+.pingu-close:disabled { opacity: .7; cursor: default; font-variant-numeric: tabular-nums; }
+.pingu-stage { position: relative; flex: 1; display: flex; }
+.ad-end { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: #02060fcc; backdrop-filter: blur(6px); animation: pingu-in .3s ease-out; }
+.ad-end-card { width: min(420px, 100%); padding: 28px 26px; border-radius: 24px; text-align: center; color: #eaf0ff; border: 1px solid #ffffff26; background: linear-gradient(160deg, #141c45, #0a0f2a); box-shadow: 0 30px 80px -30px #000; }
+.ad-end-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; color: #ffd34d; background: #ffd34d1a; border: 1px solid #ffd34d55; }
+.ad-end-card.lose .ad-end-icon { color: #6ff3ff; background: #6ff3ff14; border-color: #6ff3ff55; }
+.ad-end-card h2 { margin: 14px 0 6px; font: 800 clamp(1.5rem, 4vw, 2rem)/1.1 var(--display); }
+.ad-end-card p { margin: 0 0 6px; color: #b9c4e4; }
+.ad-end-card .ad-back { margin-top: 10px; font: 600 13px 'JetBrains Mono', monospace; color: #6ff3ff; }
+.ad-end-card button { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px !important; border-radius: 999px !important; border: 0 !important; font-weight: 800;
+  color: #04212b !important; background: linear-gradient(100deg, #6ff3ff, #a7f3d0) !important; cursor: pointer; }
+@media (max-width: 560px) { .pingu-title { font-size: 14px; } .pingu-title .icon { display: none; } }
+.pingu-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* V30 — le Pingu de l'équipe comme logo (bouton de l'en-tête, bandeau du jeu, écran de fin) */
+.pingu-logo { display: block; width: auto; object-fit: contain; flex: none; }
+.top .play-pingu .pingu-logo { height: 28px; margin: -4px 0; filter: drop-shadow(0 1px 1px #fff8); }
+.top .play-pingu { padding: 7px 16px 7px 10px !important; }
+@media (max-width: 560px) { .top .play-pingu { padding: 7px 11px !important; } }
+.pingu-title .pingu-logo { height: 26px; }
+.ad-end-icon { position: relative; width: 78px !important; height: 78px !important; background: #ffffff !important; border-color: #ffffff55 !important; }
+.ad-end-icon .pingu-logo { height: 58px; }
+.ad-end-star { position: absolute; right: -8px; bottom: -8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #1b1405; background: #ffd34d; box-shadow: 0 4px 12px #0006; }
+.pingu-title .pingu-logo { height: 30px; padding: 2px 4px; border-radius: 9px; background: #fff; box-sizing: border-box; }
+
+/* V31 — le jeu est DANS la page (plus d'iframe) : il reste chargé, caché quand on revient au musée */
+.pingu-overlay { display: none; }
+.pingu-overlay.is-open { display: flex; }
+.pingu-stage .pingu-host { flex: 1; min-height: 0; outline: none; }
+.pingu-host .pingu-voice-btn { all: unset; position: absolute !important; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 60; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #eaf6fb;
+  background: #0d3545cc; color: #fff; font-size: 18px; display: grid; place-items: center; cursor: pointer; box-sizing: border-box; }
+.pingu-host .pingu-voice-btn:focus-visible { outline: 3px solid #ffd34d; }

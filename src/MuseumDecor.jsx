@@ -4,25 +4,25 @@ import Icon from './Icons.jsx';
 // Le décor d'une vraie salle de musée : spots au plafond, moulures, lambris, cordons de velours,
 // banc, vitrines avec un objet de la période, socles et sculptures.
 const RELICS = [
-  { icon: 'smartphone', label: { fr: 'Téléphone, 2007', ar: 'هاتف، 2007', en: 'Phone, 2007' } },
-  { icon: 'dna', label: { fr: 'Modèle d’ADN, 2020', ar: 'نموذج الحمض النووي، 2020', en: 'DNA model, 2020' } },
-  { icon: 'battery', label: { fr: 'Batterie au sel, 2028', ar: 'بطارية الملح، 2028', en: 'Salt battery, 2028' } },
-  { icon: 'rocket', label: { fr: 'Fusée martienne, 2038', ar: 'صاروخ المريخ، 2038', en: 'Mars rocket, 2038' } },
-  { icon: 'moon', label: { fr: 'Roche lunaire, 2046', ar: 'صخرة قمرية، 2046', en: 'Moon rock, 2046' } },
+  { icon: 'smartphone', label: { fr: 'Téléphone, 2007', en: 'Phone, 2007' } },
+  { icon: 'dna', label: { fr: 'Modèle d’ADN, 2020', en: 'DNA model, 2020' } },
+  { icon: 'battery', label: { fr: 'Batterie solide, 2027', en: 'Solid-state battery, 2027' } },
+  { icon: 'planet', label: { fr: 'Dôme d’Ares Prime, 2037', en: 'Ares Prime dome, 2037' } },
+  { icon: 'rocket', label: { fr: 'Paquebot de Saturne, 2046', en: 'Saturn liner, 2046' } },
 ];
 const RELICS_2 = [
-  { icon: 'satellite', label: { fr: 'Maquette de l’ISS', ar: 'نموذج محطة الفضاء', en: 'ISS model' } },
-  { icon: 'telescope', label: { fr: 'Miroir de télescope', ar: 'مرآة تلسكوب', en: 'Telescope mirror' } },
-  { icon: 'droplets', label: { fr: 'Filtre solaire à eau', ar: 'مرشح ماء شمسي', en: 'Solar water filter' } },
-  { icon: 'fish', label: { fr: 'Corail régénéré', ar: 'مرجان متجدد', en: 'Regrown coral' } },
-  { icon: 'landmark', label: { fr: 'Maquette d’AÉON', ar: 'نموذج متحف إيون', en: 'AÉON model' } },
+  { icon: 'satellite', label: { fr: 'Maquette de l’ISS', en: 'ISS model' } },
+  { icon: 'telescope', label: { fr: 'Miroir de télescope', en: 'Telescope mirror' } },
+  { icon: 'brain', label: { fr: 'Casque neuronal, 2033', en: 'Neural headset, 2033' } },
+  { icon: 'fusion', label: { fr: 'Réacteur de fusion, 2039', en: 'Fusion reactor, 2039' } },
+  { icon: 'globe', label: { fr: 'Terre jardin, 2046', en: 'Garden Earth, 2046' } },
 ];
 
 function Vitrine({ relic, lang, side }) {
   return (
     <div className={'vitrine vitrine-' + side} aria-hidden="true">
       <div className="vitrine-glass"><span className="vitrine-object"><Icon name={relic.icon} size={44} stroke={1.4}/></span><span className="vitrine-shine" /></div>
-      <div className="vitrine-base"><span dir={lang === 'ar' ? 'rtl' : 'ltr'}>{relic.label[lang]}</span></div>
+      <div className="vitrine-base"><span>{relic.label[lang]}</span></div>
     </div>
   );
 }

@@ -254,9 +254,9 @@ if __name__ == '__main__':
   fiction = [x for x in old if x.get('fiction')]
   new = [{'id': i, 'date': int(d[:4]), 'day': d, 'icon': ic, 'article': art, 'titre': fr[0], 'description': fr[1]} for i, d, ic, art, fr, ar, en in ITEMS]
   json.dump(new + fiction, open(root + '/src/inventions.json', 'w'), ensure_ascii=False, indent=1)
-  tr = {i: {'ar': list(ar), 'en': list(en)} for i, d, ic, art, fr, ar, en in ITEMS}
+  tr = {i: {'en': list(en)} for i, d, ic, art, fr, ar, en in ITEMS}
   open(root + '/src/collection-i18n.js', 'w').write(
-    "// Traductions (arabe, anglais) des œuvres réelles 2006–2026, d'après les deux PDF « Les Grands Développements de l'Humanité ».\n"
+    "// Traductions (anglais) des œuvres réelles 2006–2026, d'après les deux PDF « Les Grands Développements de l'Humanité ».\n"
     "export const COLLECTION_I18N = " + json.dumps(tr, ensure_ascii=False, indent=1) + ";\n")
   from collections import Counter
   print(len(new), 'réelles +', len(fiction), 'imaginées', Counter((x['date'] <= 2016) for x in new))
