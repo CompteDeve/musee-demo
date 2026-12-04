@@ -40,6 +40,6 @@ out=scope(css).replace('url(pingu.png)','url(/game/pingu.png)')   # l'image de P
 out=out.replace(P+' #wrap{position:fixed;',P+' #wrap{position:absolute;')
 assert P+' #wrap{position:absolute;' in out
 out=out.replace(P+'{margin:0;height:100%;background:#000;overflow:hidden;',P+'{margin:0;height:100%;background:#000;overflow:hidden;position:relative;')
-RESET=P+" *,"+P+" *::before,"+P+" *::after{all:revert}\n"   # on efface les styles du musée (Tailwind, boutons…) : le jeu retrouve son apparence d'origine
+RESET=P+" *:not(svg,svg *),"+P+" *:not(svg,svg *)::before,"+P+" *:not(svg,svg *)::after{all:revert}\n"   # les dessins SVG (images des cartes) gardent leurs formes et couleurs   # on efface les styles du musée (Tailwind, boutons…) : le jeu retrouve son apparence d'origine
 open(D+'/src/pingu/pingu.css','w',encoding='utf-8').write("/* Styles du jeu « Pingu · KPS » (game.css), limités au cadre du jeu dans la page (généré par scripts/pingu_gen.py) */\n"+RESET+out)
 print(len(markup),len(out))

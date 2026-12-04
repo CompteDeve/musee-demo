@@ -169,3 +169,8 @@ La consigne du défi KPS demande « un jeu ou mini-jeu fonctionnel et jouable di
   - à la fin de la visite guidée (dernière œuvre de la salle 2046) ;
   - après avoir fini la cinquième salle en choisissant soi-même ses salles.
 - La voix d'accueil n'est pas rejouée juste après cet au revoir.
+
+## V33 — Correction : images des cartes « Le saviez-vous ? »
+
+- Les illustrations des cartes du jeu sont des dessins SVG. Elles avaient disparu depuis l'intégration du jeu dans la page : la remise à zéro des styles (`all: revert`) effaçait aussi la taille et les couleurs de leurs formes (`rect`, `circle`, `path`…).
+- Les dessins SVG ne sont plus concernés par cette remise à zéro (`scripts/pingu_gen.py`), et les images s'affichent comme dans le jeu d'origine.

@@ -1,5 +1,5 @@
 /* Styles du jeu « Pingu · KPS » (game.css), limités au cadre du jeu dans la page (généré par scripts/pingu_gen.py) */
-.pingu-host *,.pingu-host *::before,.pingu-host *::after{all:revert}
+.pingu-host *:not(svg,svg *),.pingu-host *:not(svg,svg *)::before,.pingu-host *:not(svg,svg *)::after{all:revert}
   .pingu-host *{box-sizing:border-box}
   .pingu-host{margin:0;height:100%;background:#000;overflow:hidden;position:relative;font-family:"Courier New",monospace;color:#eaf6fb;user-select:none;-webkit-user-select:none}
   .pingu-host #wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
