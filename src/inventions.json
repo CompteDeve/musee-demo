@@ -1,7 +1,638 @@
 [
-{"id":"hpv","annee":2006,"categorie":"Santé","titre":"Vaccination contre le HPV","personne":"Ian Frazer et Jian Zhou","initiales":"IF / JZ","image":"sante","description":"Les premiers vaccins contre le papillomavirus humain sont autorisés en 2006. Les travaux de Ian Frazer et Jian Zhou ont contribué à leur développement.","discours":"Bienvenue dans la salle de 2006. Les recherches sur les particules virales ont aidé à créer des vaccins contre le papillomavirus. Cette avancée contribue à prévenir plusieurs cancers.","source":"https://www.who.int/health-topics/human-papillomavirus"},
-{"id":"solar","annee":2016,"categorie":"Énergie","titre":"Le tour du monde solaire","personne":"Bertrand Piccard et André Borschberg","initiales":"BP / AB","image":"soleil","description":"En 2016, Solar Impulse 2 termine un tour du monde sans carburant à bord, grâce à l’énergie solaire.","discours":"En 2016, notre avion solaire a terminé son tour du monde. Ce voyage montre ce que les énergies propres et les économies d’énergie peuvent rendre possible.","source":"https://solarimpulse.com/"},
-{"id":"rna","annee":2026,"categorie":"Santé","titre":"La révolution de l’ARN messager","personne":"Katalin Karikó et Drew Weissman","initiales":"KK / DW","image":"sante","description":"Leurs découvertes ont permis le développement de vaccins à ARN messager contre la COVID-19. Ils ont reçu le prix Nobel en 2023. Cette salle présente un bilan en 2026.","discours":"Les recherches sur l’ARN messager ont ouvert une nouvelle voie pour la vaccination. En 2023, ces découvertes ont été récompensées par le prix Nobel. Elles sont le résultat de nombreuses années de travail collectif.","source":"https://www.nobelprize.org/prizes/medicine/2023/summary/"},
-{"id":"water","annee":2036,"categorie":"Environnement","titre":"L’eau propre pour tous","personne":"Amara, ingénieure fictive","initiales":"A","image":"soleil","fiction":true,"description":"Imaginons des stations solaires locales qui rendent l’eau potable accessible à davantage de communautés.","discours":"Je suis Amara, un personnage imaginaire. Dans notre scénario de 2036, des équipes installent des stations de purification alimentées par le soleil."},
-{"id":"space","annee":2046,"categorie":"Espace","titre":"Un laboratoire lunaire durable","personne":"Noor, scientifique fictive","initiales":"N","image":"espace","fiction":true,"description":"Imaginons un laboratoire lunaire international qui recycle son eau et utilise des énergies renouvelables.","discours":"Bienvenue en 2046. Je suis Noor, une scientifique imaginaire. Notre laboratoire lunaire illustre un futur possible, fondé sur la coopération et le recyclage."}
+ {
+  "id": "stardust",
+  "date": 2006,
+  "day": "2006-01-15",
+  "icon": "comet",
+  "article": "Stardust (spacecraft)",
+  "titre": "Stardust rapporte de la poussière de comète",
+  "description": "La capsule de la mission Stardust de la NASA atterrit dans l'Utah. Pour la première fois, elle rapporte sur Terre des grains de poussière prélevés dans la chevelure d'une comète, Wild 2."
+ },
+ {
+  "id": "aws",
+  "date": 2006,
+  "day": "2006-03-14",
+  "icon": "cloud",
+  "article": "Amazon Web Services",
+  "titre": "Naissance du cloud avec Amazon S3",
+  "description": "Amazon lance son service de stockage S3, puis EC2 en août 2006. Ces services posent les fondations du cloud computing moderne."
+ },
+ {
+  "id": "hpv",
+  "date": 2006,
+  "day": "2006-06-08",
+  "icon": "syringe",
+  "article": "HPV vaccine",
+  "titre": "Le vaccin Gardasil contre le HPV",
+  "description": "L'agence américaine du médicament approuve le premier vaccin contre le papillomavirus humain. Il ouvre la lutte vaccinale contre le cancer du col de l'utérus."
+ },
+ {
+  "id": "iphone",
+  "date": 2007,
+  "day": "2007-01-09",
+  "icon": "smartphone",
+  "article": "IPhone (1st generation)",
+  "titre": "Le premier iPhone",
+  "description": "Présenté le 9 janvier et lancé le 29 juin 2007, le premier iPhone popularise le smartphone tactile et transforme la façon de communiquer."
+ },
+ {
+  "id": "ips",
+  "date": 2007,
+  "day": "2007-11-20",
+  "icon": "dna",
+  "article": "Induced pluripotent stem cell",
+  "titre": "Les cellules souches iPS humaines",
+  "description": "Les équipes de Shinya Yamanaka et de James Thomson transforment des cellules de peau adulte en cellules souches capables de devenir n'importe quel tissu."
+ },
+ {
+  "id": "svalbard",
+  "date": 2008,
+  "day": "2008-02-26",
+  "icon": "sprout",
+  "article": "Svalbard Global Seed Vault",
+  "titre": "La réserve de semences du Svalbard",
+  "description": "En Norvège, un coffre-fort creusé dans la glace de l'Arctique ouvre ses portes. Il protège les graines des cultures du monde entier."
+ },
+ {
+  "id": "lhc",
+  "date": 2008,
+  "day": "2008-09-10",
+  "icon": "atom",
+  "article": "Large Hadron Collider",
+  "titre": "Le premier faisceau du LHC au CERN",
+  "description": "À Genève, un premier faisceau de protons circule dans l'anneau souterrain de 27 kilomètres du plus grand accélérateur de particules du monde."
+ },
+ {
+  "id": "falcon1",
+  "date": 2008,
+  "day": "2008-09-28",
+  "icon": "rocket",
+  "article": "Falcon 1",
+  "titre": "Falcon 1 atteint l'orbite",
+  "description": "À son quatrième essai, Falcon 1 de SpaceX devient le premier lanceur financé par des fonds privés à atteindre l'orbite terrestre."
+ },
+ {
+  "id": "bitcoin",
+  "date": 2009,
+  "day": "2009-01-03",
+  "icon": "bitcoin",
+  "article": "Bitcoin",
+  "titre": "Lancement du réseau Bitcoin",
+  "description": "Satoshi Nakamoto crée le premier bloc de la chaîne Bitcoin. C'est le début de la monnaie numérique décentralisée."
+ },
+ {
+  "id": "kepler",
+  "date": 2009,
+  "day": "2009-03-06",
+  "icon": "telescope",
+  "article": "Kepler space telescope",
+  "titre": "Lancement du télescope Kepler",
+  "description": "La NASA lance le télescope spatial Kepler. Il découvrira des milliers de planètes en orbite autour d'autres étoiles."
+ },
+ {
+  "id": "lte",
+  "date": 2009,
+  "day": "2009-12-14",
+  "icon": "signal",
+  "article": "LTE (telecommunication)",
+  "titre": "Le premier réseau 4G",
+  "description": "À Stockholm et à Oslo, TeliaSonera ouvre les premiers réseaux mobiles 4G commerciaux. Le lendemain, le Boeing 787 fait son premier vol."
+ },
+ {
+  "id": "burj",
+  "date": 2010,
+  "day": "2010-01-04",
+  "icon": "building",
+  "article": "Burj Khalifa",
+  "titre": "Inauguration du Burj Khalifa",
+  "description": "À Dubaï, le Burj Khalifa est inauguré. Avec 828 mètres, il devient le plus haut bâtiment du monde."
+ },
+ {
+  "id": "ipad",
+  "date": 2010,
+  "day": "2010-04-03",
+  "icon": "tablet",
+  "article": "IPad (1st generation)",
+  "titre": "Le premier iPad",
+  "description": "Apple commercialise sa tablette tactile iPad, un nouveau format entre le smartphone et l'ordinateur portable."
+ },
+ {
+  "id": "synthia",
+  "date": 2010,
+  "day": "2010-05-20",
+  "icon": "flask",
+  "article": "Mycoplasma laboratorium",
+  "titre": "La première cellule à génome synthétique",
+  "description": "L'institut J. Craig Venter crée la première bactérie capable de se reproduire avec un ADN entièrement fabriqué en laboratoire."
+ },
+ {
+  "id": "watson",
+  "date": 2011,
+  "day": "2011-02-14",
+  "icon": "cpu",
+  "article": "IBM Watson",
+  "titre": "IBM Watson gagne à Jeopardy!",
+  "description": "Le supercalculateur Watson d'IBM bat deux champions humains au jeu télévisé Jeopardy!, une avancée majeure dans la compréhension du langage."
+ },
+ {
+  "id": "siri",
+  "date": 2011,
+  "day": "2011-10-14",
+  "icon": "message",
+  "article": "Siri",
+  "titre": "L'assistant vocal Siri",
+  "description": "Intégré à l'iPhone 4S, Siri fait découvrir au monde entier la conversation à la voix avec une intelligence artificielle."
+ },
+ {
+  "id": "crispr2012",
+  "date": 2012,
+  "day": "2012-06-28",
+  "icon": "scissors",
+  "article": "CRISPR gene editing",
+  "titre": "La découverte de CRISPR-Cas9",
+  "description": "Jennifer Doudna, Emmanuelle Charpentier et leurs collègues publient un outil capable de couper l'ADN à un endroit précis. Elles recevront le prix Nobel en 2020."
+ },
+ {
+  "id": "higgs",
+  "date": 2012,
+  "day": "2012-07-04",
+  "icon": "atom",
+  "article": "Higgs boson",
+  "titre": "Le boson de Higgs",
+  "description": "Au CERN, les expériences ATLAS et CMS annoncent la découverte du boson de Higgs, la particule qui explique la masse des autres particules."
+ },
+ {
+  "id": "curiosity",
+  "date": 2012,
+  "day": "2012-08-06",
+  "icon": "rover",
+  "article": "Curiosity (rover)",
+  "titre": "Curiosity se pose sur Mars",
+  "description": "Le robot Curiosity de la NASA se pose dans le cratère Gale pour étudier si Mars a pu abriter la vie."
+ },
+ {
+  "id": "alexnet",
+  "date": 2012,
+  "day": "2012-09-30",
+  "icon": "bot",
+  "article": "AlexNet",
+  "titre": "AlexNet et l'essor du deep learning",
+  "description": "Le réseau de neurones AlexNet, entraîné sur des cartes graphiques, gagne le concours ImageNet. C'est le départ de l'intelligence artificielle moderne."
+ },
+ {
+  "id": "voyager",
+  "date": 2013,
+  "day": "2013-09-12",
+  "icon": "satellite",
+  "article": "Voyager 1",
+  "titre": "Voyager 1 dans l'espace interstellaire",
+  "description": "La NASA confirme que Voyager 1, lancée en 1977, est le premier objet humain à voyager entre les étoiles, hors de la bulle du Soleil."
+ },
+ {
+  "id": "philae",
+  "date": 2014,
+  "day": "2014-11-12",
+  "icon": "comet",
+  "article": "Philae (spacecraft)",
+  "titre": "Philae se pose sur une comète",
+  "description": "La sonde européenne Rosetta dépose le robot Philae sur la comète 67P : le premier atterrissage de l'histoire sur un noyau de comète."
+ },
+ {
+  "id": "pluto",
+  "date": 2015,
+  "day": "2015-07-14",
+  "icon": "planet",
+  "article": "New Horizons",
+  "titre": "New Horizons survole Pluton",
+  "description": "Après neuf ans et demi de voyage, la sonde de la NASA frôle Pluton et envoie les premières images détaillées de ses montagnes de glace."
+ },
+ {
+  "id": "paris",
+  "date": 2015,
+  "day": "2015-12-12",
+  "icon": "globe",
+  "article": "Paris Agreement",
+  "titre": "L'Accord de Paris sur le climat",
+  "description": "À la COP21, 195 parties adoptent le premier traité universel pour limiter le réchauffement climatique bien en dessous de 2 degrés."
+ },
+ {
+  "id": "falcon9",
+  "date": 2015,
+  "day": "2015-12-21",
+  "icon": "rocket",
+  "article": "Falcon 9",
+  "titre": "Falcon 9 revient se poser",
+  "description": "Le premier étage de la fusée Falcon 9 revient se poser debout à Cap Canaveral. C'est le début des fusées réutilisables."
+ },
+ {
+  "id": "ligo",
+  "date": 2016,
+  "day": "2016-02-11",
+  "icon": "waves",
+  "article": "First observation of gravitational waves",
+  "titre": "Les ondes gravitationnelles",
+  "description": "Les détecteurs LIGO et Virgo confirment avoir capté des ondes gravitationnelles, prédites par Einstein en 1915. Une nouvelle façon d'écouter l'univers."
+ },
+ {
+  "id": "alphago",
+  "date": 2016,
+  "day": "2016-03-15",
+  "icon": "cpu",
+  "article": "AlphaGo versus Lee Sedol",
+  "titre": "AlphaGo bat Lee Sedol",
+  "description": "À Séoul, le programme AlphaGo de Google DeepMind bat le champion du monde de go, quatre parties à une."
+ },
+ {
+  "id": "gotthard",
+  "date": 2016,
+  "day": "2016-06-01",
+  "icon": "train",
+  "article": "Gotthard Base Tunnel",
+  "titre": "Le tunnel du Saint-Gothard",
+  "description": "La Suisse inaugure le tunnel ferroviaire de base du Saint-Gothard : 57 kilomètres, le plus long tunnel ferroviaire du monde."
+ },
+ {
+  "id": "trappist",
+  "date": 2017,
+  "day": "2017-02-22",
+  "icon": "planet",
+  "article": "TRAPPIST-1",
+  "titre": "Les sept planètes de TRAPPIST-1",
+  "description": "La NASA annonce que la petite étoile TRAPPIST-1 abrite sept planètes de la taille de la Terre, dont plusieurs dans la zone tempérée."
+ },
+ {
+  "id": "transformer",
+  "date": 2017,
+  "day": "2017-06-12",
+  "icon": "bot",
+  "article": "Attention Is All You Need",
+  "titre": "L'architecture Transformer",
+  "description": "Des chercheurs de Google publient « Attention Is All You Need ». Cette architecture est la base des grands modèles de langage d'aujourd'hui."
+ },
+ {
+  "id": "kilonova",
+  "date": 2017,
+  "day": "2017-08-17",
+  "icon": "waves",
+  "article": "GW170817",
+  "titre": "La fusion de deux étoiles à neutrons",
+  "description": "LIGO, Virgo et 70 observatoires captent ensemble les ondes gravitationnelles et la lumière d'une kilonova : la naissance de l'astronomie multi-messagers."
+ },
+ {
+  "id": "cart",
+  "date": 2017,
+  "day": "2017-08-30",
+  "icon": "syringe",
+  "article": "Tisagenlecleucel",
+  "titre": "La première thérapie CAR-T",
+  "description": "Le traitement Kymriah est approuvé contre la leucémie. Il reprogramme les globules blancs du patient pour qu'ils détruisent le cancer."
+ },
+ {
+  "id": "falconheavy",
+  "date": 2018,
+  "day": "2018-02-06",
+  "icon": "rocket",
+  "article": "Falcon Heavy test flight",
+  "titre": "Le premier vol de Falcon Heavy",
+  "description": "SpaceX lance la fusée super-lourde Falcon Heavy. Ses deux propulseurs latéraux reviennent se poser en même temps."
+ },
+ {
+  "id": "rgpd",
+  "date": 2018,
+  "day": "2018-05-25",
+  "icon": "shield",
+  "article": "General Data Protection Regulation",
+  "titre": "Le RGPD protège nos données",
+  "description": "Le règlement européen sur la protection des données entre en application. Il devient une référence mondiale pour la vie privée en ligne."
+ },
+ {
+  "id": "parker",
+  "date": 2018,
+  "day": "2018-08-12",
+  "icon": "sun",
+  "article": "Parker Solar Probe",
+  "titre": "La sonde solaire Parker",
+  "description": "La NASA lance la sonde Parker vers la couronne du Soleil. Elle deviendra l'objet humain le plus rapide et le plus proche de notre étoile."
+ },
+ {
+  "id": "hzmb",
+  "date": 2018,
+  "day": "2018-10-23",
+  "icon": "bridge",
+  "article": "Hong Kong–Zhuhai–Macau Bridge",
+  "titre": "Le pont Hong Kong–Zhuhai–Macao",
+  "description": "Cet ensemble de ponts et de tunnels de 55 kilomètres devient le plus long franchissement maritime du monde."
+ },
+ {
+  "id": "change4",
+  "date": 2019,
+  "day": "2019-01-03",
+  "icon": "moon",
+  "article": "Chang'e 4",
+  "titre": "Chang'e 4 sur la face cachée de la Lune",
+  "description": "La sonde chinoise Chang'e 4 réussit le premier atterrissage de l'histoire sur la face cachée de la Lune."
+ },
+ {
+  "id": "m87",
+  "date": 2019,
+  "day": "2019-04-10",
+  "icon": "blackhole",
+  "article": "Event Horizon Telescope",
+  "titre": "La première image d'un trou noir",
+  "description": "Le réseau de télescopes Event Horizon dévoile la première image de l'ombre d'un trou noir, au cœur de la galaxie M87."
+ },
+ {
+  "id": "kilogram",
+  "date": 2019,
+  "day": "2019-05-20",
+  "icon": "scale",
+  "article": "2019 revision of the SI",
+  "titre": "Le kilogramme redéfini",
+  "description": "Le kilogramme, l'ampère, le kelvin et la mole sont désormais définis uniquement à partir de constantes de la nature."
+ },
+ {
+  "id": "covid",
+  "date": 2020,
+  "day": "2020-03-11",
+  "icon": "globe",
+  "article": "COVID-19 pandemic",
+  "titre": "La pandémie de COVID-19",
+  "description": "L'Organisation mondiale de la santé déclare la pandémie. Le monde entier apprend le travail à distance et la recherche s'accélère."
+ },
+ {
+  "id": "crewdragon",
+  "date": 2020,
+  "day": "2020-05-30",
+  "icon": "rocket",
+  "article": "Crew Dragon Demo-2",
+  "titre": "Crew Dragon, premier vol habité privé",
+  "description": "SpaceX envoie deux astronautes de la NASA vers la Station spatiale : le premier vol habité d'une entreprise privée."
+ },
+ {
+  "id": "alphafold",
+  "date": 2020,
+  "day": "2020-11-30",
+  "icon": "protein",
+  "article": "AlphaFold",
+  "titre": "AlphaFold 2 et les protéines",
+  "description": "L'intelligence artificielle AlphaFold 2 prédit la forme des protéines avec une précision presque parfaite, un immense progrès pour la biologie."
+ },
+ {
+  "id": "mrna",
+  "date": 2020,
+  "day": "2020-12-08",
+  "icon": "shield",
+  "article": "COVID-19 vaccine",
+  "titre": "Les vaccins à ARN messager",
+  "description": "Moins d'un an après le début de la pandémie, les premiers vaccins à ARN messager sont administrés. Ils protègent des formes graves du COVID-19."
+ },
+ {
+  "id": "ingenuity",
+  "date": 2021,
+  "day": "2021-04-19",
+  "icon": "drone",
+  "article": "Ingenuity (helicopter)",
+  "titre": "Ingenuity vole sur Mars",
+  "description": "Arrivé avec le rover Perseverance, le petit hélicoptère Ingenuity réalise le premier vol motorisé sur une autre planète."
+ },
+ {
+  "id": "jwst",
+  "date": 2021,
+  "day": "2021-12-25",
+  "icon": "telescope",
+  "article": "James Webb Space Telescope",
+  "titre": "Le télescope James Webb",
+  "description": "Une fusée Ariane 5 lance depuis Kourou le plus grand télescope spatial jamais construit. Ses premières images, en 2022, révèlent l'univers avec une netteté inédite."
+ },
+ {
+  "id": "dart",
+  "date": 2022,
+  "day": "2022-09-26",
+  "icon": "target",
+  "article": "Double Asteroid Redirection Test",
+  "titre": "DART dévie un astéroïde",
+  "description": "La sonde DART de la NASA percute volontairement l'astéroïde Dimorphos et modifie son orbite : la défense planétaire devient réalité."
+ },
+ {
+  "id": "chatgpt",
+  "date": 2022,
+  "day": "2022-11-30",
+  "icon": "message",
+  "article": "ChatGPT",
+  "titre": "Le lancement de ChatGPT",
+  "description": "OpenAI met en ligne ChatGPT. C'est l'adoption d'une technologie la plus rapide de l'histoire du web."
+ },
+ {
+  "id": "nif",
+  "date": 2022,
+  "day": "2022-12-05",
+  "icon": "zap",
+  "article": "National Ignition Facility",
+  "titre": "Fusion nucléaire : un gain net d'énergie",
+  "description": "En Californie, 192 lasers produisent plus d'énergie de fusion que l'énergie envoyée sur la cible : une première historique."
+ },
+ {
+  "id": "chandrayaan",
+  "date": 2023,
+  "day": "2023-08-23",
+  "icon": "moon",
+  "article": "Chandrayaan-3",
+  "titre": "Chandrayaan-3 près du pôle Sud lunaire",
+  "description": "L'Inde réussit le premier atterrissage près du pôle Sud de la Lune, une région qui pourrait contenir de la glace d'eau."
+ },
+ {
+  "id": "casgevy",
+  "date": 2023,
+  "day": "2023-12-08",
+  "icon": "scissors",
+  "article": "Exagamglogene autotemcel",
+  "titre": "Casgevy, premier traitement CRISPR",
+  "description": "Le premier médicament utilisant CRISPR est approuvé contre la drépanocytose, une maladie du sang."
+ },
+ {
+  "id": "aiact",
+  "date": 2024,
+  "day": "2024-08-01",
+  "icon": "scale",
+  "article": "Artificial Intelligence Act",
+  "titre": "L'AI Act européen",
+  "description": "L'Union européenne fait entrer en vigueur le premier cadre légal complet pour encadrer l'intelligence artificielle."
+ },
+ {
+  "id": "mechazilla",
+  "date": 2024,
+  "day": "2024-10-13",
+  "icon": "rocket",
+  "article": "SpaceX Starship",
+  "titre": "La tour attrape la fusée Starship",
+  "description": "Lors du cinquième vol de Starship, la tour de lancement rattrape en plein vol l'étage Super Heavy, dès le premier essai."
+ },
+ {
+  "id": "notredame",
+  "date": 2024,
+  "day": "2024-12-07",
+  "icon": "landmark",
+  "article": "Notre-Dame de Paris",
+  "titre": "Notre-Dame de Paris rouvre",
+  "description": "Cinq ans après l'incendie de 2019, la cathédrale Notre-Dame de Paris rouvre ses portes, restaurée par des centaines d'artisans."
+ },
+ {
+  "id": "west",
+  "date": 2025,
+  "day": "2025-02-12",
+  "icon": "zap",
+  "article": "WEST (formerly Tore Supra)",
+  "titre": "Record de fusion au tokamak WEST",
+  "description": "En France, le tokamak WEST maintient un plasma à 50 millions de degrés pendant 1 337 secondes, un record mondial."
+ },
+ {
+  "id": "rubin",
+  "date": 2025,
+  "day": "2025-06-23",
+  "icon": "telescope",
+  "article": "Vera C. Rubin Observatory",
+  "titre": "L'observatoire Vera C. Rubin",
+  "description": "Au Chili, le télescope doté de la plus grande caméra numérique du monde, 3,2 gigapixels, dévoile ses premières images du ciel."
+ },
+ {
+  "id": "huajiang",
+  "date": 2025,
+  "day": "2025-09-28",
+  "icon": "bridge",
+  "article": "Huajiang Grand Canyon Bridge",
+  "titre": "Le pont du Grand Canyon de Huajiang",
+  "description": "En Chine, ce pont suspendu devient le plus haut du monde, à 625 mètres au-dessus du fleuve. La traversée passe de 2 heures à 2 minutes."
+ },
+ {
+  "id": "artemis2",
+  "date": 2026,
+  "day": "2026-04-01",
+  "icon": "moon",
+  "article": "Artemis II",
+  "titre": "Artemis II autour de la Lune",
+  "description": "Quatre astronautes quittent l'orbite terrestre pour la première fois depuis 1972 et voyagent autour de la Lune, à 406 740 kilomètres de la Terre."
+ },
+ {
+  "id": "roman",
+  "date": 2026,
+  "day": "2026-08-30",
+  "icon": "telescope",
+  "article": "Nancy Grace Roman Space Telescope",
+  "titre": "Le télescope spatial Roman",
+  "description": "La NASA lance le télescope Nancy Grace Roman pour étudier l'énergie noire et découvrir de nouvelles exoplanètes."
+ },
+ {
+  "id": "ship42",
+  "date": 2026,
+  "day": "2026-11-14",
+  "icon": "rocket",
+  "article": "SpaceX Starship",
+  "titre": "Un vaisseau Starship rattrapé après l'orbite",
+  "description": "Après 22 heures en orbite, le vaisseau Starship Ship 42 est rattrapé intact par les bras de la tour de lancement."
+ },
+ {
+  "id": "voyagerday",
+  "date": 2026,
+  "day": "2026-11-18",
+  "icon": "satellite",
+  "article": "Voyager 1",
+  "titre": "Voyager 1 à un jour-lumière",
+  "description": "Après 49 ans de voyage, Voyager 1 atteint la distance d'un jour-lumière, environ 25,9 milliards de kilomètres de la Terre."
+ },
+ {
+  "id": "batterie",
+  "date": 2028,
+  "titre": "La batterie au sel",
+  "image": "futur/batterie",
+  "description": "Imaginons des batteries au sodium, sans métaux rares, qui stockent le soleil du jour pour éclairer les nuits de millions de foyers.",
+  "fiction": true
+ },
+ {
+  "id": "grippe",
+  "date": 2030,
+  "titre": "Le vaccin universel contre la grippe",
+  "image": "futur/vaccin",
+  "description": "Imaginons un seul vaccin qui protège contre toutes les grippes, sans rappel chaque hiver.",
+  "fiction": true
+ },
+ {
+  "id": "fusion",
+  "date": 2032,
+  "titre": "La première centrale à fusion",
+  "image": "futur/fusion",
+  "description": "Imaginons une centrale à fusion qui fournit une électricité propre, sans CO₂, comme un petit soleil sur Terre.",
+  "fiction": true
+ },
+ {
+  "id": "muraille",
+  "date": 2034,
+  "titre": "La Grande Muraille Verte",
+  "image": "futur/muraille",
+  "description": "Imaginons une ceinture de forêts de 8 000 km à travers l’Afrique, plantée par des drones et des villageois, qui arrête le désert.",
+  "fiction": true
+ },
+ {
+  "id": "water",
+  "categorie": "Environnement",
+  "titre": "L’eau propre pour tous",
+  "personne": "Amara, ingénieure fictive",
+  "initiales": "A",
+  "image": "futur/eau",
+  "fiction": true,
+  "description": "Imaginons des stations solaires locales qui rendent l’eau potable accessible à davantage de communautés.",
+  "discours": "Je suis Amara, un personnage imaginaire. Dans notre scénario de 2036, des équipes installent des stations de purification alimentées par le soleil.",
+  "date": 2036
+ },
+ {
+  "id": "mars",
+  "date": 2038,
+  "titre": "Les premiers pas sur Mars",
+  "image": "futur/mars",
+  "description": "Imaginons une équipe internationale qui marche sur Mars et y fait pousser les premières salades.",
+  "fiction": true
+ },
+ {
+  "id": "corail",
+  "date": 2040,
+  "titre": "Les récifs coralliens renaissent",
+  "image": "futur/corail",
+  "description": "Imaginons des coraux résistants à la chaleur, replantés par des milliers de bénévoles, qui font revivre les océans.",
+  "fiction": true
+ },
+ {
+  "id": "ferme",
+  "date": 2042,
+  "titre": "Les fermes verticales",
+  "image": "futur/ferme",
+  "description": "Imaginons des tours agricoles qui nourrissent les villes avec beaucoup moins d’eau et sans pesticides.",
+  "fiction": true
+ },
+ {
+  "id": "reseau",
+  "date": 2044,
+  "titre": "L’Internet interplanétaire",
+  "image": "futur/reseau",
+  "description": "Imaginons un réseau laser entre la Terre, la Lune et Mars : on peut appeler sa famille sur une autre planète.",
+  "fiction": true
+ },
+ {
+  "id": "space",
+  "categorie": "Espace",
+  "titre": "Un laboratoire lunaire durable",
+  "personne": "Noor, scientifique fictive",
+  "initiales": "N",
+  "image": "futur/lune",
+  "fiction": true,
+  "description": "Imaginons un laboratoire lunaire international qui recycle son eau et utilise des énergies renouvelables.",
+  "discours": "Bienvenue en 2046. Je suis Noor, une scientifique imaginaire. Notre laboratoire lunaire illustre un futur possible, fondé sur la coopération et le recyclage.",
+  "date": 2046
+ },
+ {
+  "id": "musee",
+  "date": 2046,
+  "titre": "Le musée AÉON ouvre ses portes",
+  "image": "futur/musee",
+  "description": "Imaginons le musée des réussites de l’Humanité, ouvert à toutes et tous, pour inspirer les générations futures.",
+  "fiction": true
+ }
 ]
